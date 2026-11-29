@@ -28,8 +28,6 @@ export class TranslationRepository extends BaseApiRepository {
     translate(value?: string) {
         if (!value) return '';
         const key = TranslateUtil.getKey(value);
-        console.log(this.translations, key, this.translations[key]);
-
         return this.translations[key] ?? value;
     }
 }
