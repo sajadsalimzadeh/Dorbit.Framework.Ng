@@ -1,9 +1,14 @@
-@mixin init($colors) {
+@use "sass:map";
 
-  --p-button-lg-padding-y: .85rem;
-  --p-message-warn-color: var(--warning-650);
-  --p-message-warn-background: var(--warning-50);
-  --p-message-warn-border-color: var(--warning-200);
+$defaults: (
+  "p-button-lg-padding-y": ".85rem",
+  "p-message-warn-color": "var(--warning-650)",
+  "p-message-warn-background": "var(--warning-50)",
+  "p-message-warn-border-color": "var(--warning-200)",
+);
+
+@mixin init($colors, $tokens: ()) {
+  @each $name, $value in map.merge($defaults, $tokens) { --#{$name}: #{$value}; }
 
   .p-button-outlined {
     &.p-button-success {
