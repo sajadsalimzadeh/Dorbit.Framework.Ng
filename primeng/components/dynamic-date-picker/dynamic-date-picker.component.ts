@@ -1,4 +1,4 @@
-import { AfterViewInit, Component, ElementRef, EventEmitter, forwardRef, HostListener, Injector, Input, OnDestroy, OnInit, Output, ViewChild } from '@angular/core';
+import { AfterViewInit, Component, ElementRef, EventEmitter, forwardRef, HostListener, Injector, Input, OnChanges, OnDestroy, OnInit, Output, SimpleChanges, ViewChild } from '@angular/core';
 import { ControlValueAccessor, FormsModule, NG_VALUE_ACCESSOR, ReactiveFormsModule } from '@angular/forms';
 import { CommonModule } from '@angular/common';
 import { InputTextModule } from 'primeng/inputtext';
@@ -47,7 +47,7 @@ interface DateObject {
         }
     ],
 })
-export class DynamicDatePickerComponent extends PrimengControlComponent implements OnInit, AfterViewInit, OnDestroy, ControlValueAccessor {
+export class DynamicDatePickerComponent extends PrimengControlComponent implements OnInit, OnChanges, AfterViewInit, OnDestroy, ControlValueAccessor {
     @Input() placeholder: string = '';
     @Input() label: string = '';
     @Input() locale!: string;
@@ -112,6 +112,15 @@ export class DynamicDatePickerComponent extends PrimengControlComponent implemen
             this.createDays();
         }))
 
+    }
+
+    ngOnChanges(changes: SimpleChanges): void {
+        if (changes['displayFormat']) {
+            this.updateDisplayFromValue();
+        }
+        if (changes['valueFormat']) {
+            this.updateValueFromDisplay();
+        }
     }
 
     override writeValue(value: any): void {
