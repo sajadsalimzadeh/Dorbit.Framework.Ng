@@ -1,0 +1,14 @@
+:host {
+    gap: .5rem;
+    display: flex;
+    align-items: center;
+
+    p-check-box {
+        display: flex;
+    }
+
+    label {
+        display: flex;
+        cursor: pointer;
+    }
+}
