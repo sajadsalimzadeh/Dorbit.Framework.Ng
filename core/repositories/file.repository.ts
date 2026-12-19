@@ -79,6 +79,12 @@ export class FileRepository extends BaseApiRepository {
         });
     }
 
+    uploadBulk(file: File) {
+        const formData = new FormData();
+        formData.append('file', file);
+        return this.http.post<CommandResult>('Bulk', formData, { headers: new HttpHeaders({ 'ngsw-bypass': 'true' }) });
+    }
+
     getAll() {
         return this.http.get<QueryResult<Attachment[]>>('');
     }
