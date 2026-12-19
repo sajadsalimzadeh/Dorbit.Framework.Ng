@@ -1,6 +1,5 @@
 
 import { Translation } from "@framework/contracts/translation";
-import { HashUtil } from "./hash";
 import CryptoJS from "crypto-js";
 
 export class TranslateUtil {
