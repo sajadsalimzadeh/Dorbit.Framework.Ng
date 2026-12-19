@@ -1,5 +1,7 @@
 # AngularComponents
 
+For reusable PrimeNG color/size presets and the unchanged legacy styling contract, see [the styling guide](primeng/assets/README.md). Existing `init($colors)` calls keep their original CSS. Consumers merge a data-only preset and pass it with `init($colors, $settings: $settings)`.
+
 This project was generated with [Angular CLI](https://github.com/angular/angular-cli) version 15.1.2.
 
 [DEMO](http://ng.dorbit.ir)

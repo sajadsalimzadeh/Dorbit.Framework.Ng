@@ -1,0 +1,17 @@
+[
+  {
+    "colors": "()",
+    "light": "d52979e3e60c2de320f3e924b8c2a7e7d4b97b29a5f6670363560cb078f66546",
+    "dark": "25f29219543155c62d1b83d15e0f581263620280336850303d3526c0fd17bd24"
+  },
+  {
+    "colors": "(\"primary\": #517ad8, \"ehsaa\": #fb8a2d)",
+    "light": "423431d62bcc09395f4df7472a039963986960fc434d28554ea943142118bad4",
+    "dark": "148d69436bf1ea651372b3e5dc1edad7b5befb7229fb90c527bbd65f89281cd9"
+  },
+  {
+    "colors": "(\"primary\": #facc15, \"green\": #a3e635)",
+    "light": "121f81c28e049c2164057502f786151a4b089ee57a5fb2be9023712a9c4f26e0",
+    "dark": "79a034d604a2db03fd02d02c843a03e10cbd9bb6d2fe3aec8fed2f96ff599371"
+  }
+]

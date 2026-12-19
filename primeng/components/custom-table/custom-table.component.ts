@@ -46,7 +46,10 @@ export const CustomTableComponentDefaults = {
     size: 'md' as CustomTableSize,
     tableSize: 'small' as CustomTableTableSize,
     operationSize: 'small' as CustomTableOperationSize,
+    saveStateOnChange: true,
 }
+
+let onMouseMoveGlobal: (event: MouseEvent) => void;
 
 @Component({
     standalone: false,
@@ -123,17 +126,10 @@ export class CustomTableComponent extends PrimengComponent implements AfterViewI
 
     @HostListener('window:mouseup', ['$event'])
     onMouseUp(event: MouseEvent) {
+        window.removeEventListener('mousemove', onMouseMoveGlobal);
         if (this.changingWidthColumn) {
             this.changingWidthColumn = null;
             this.saveSelectedColumnState();
-        }
-    }
-
-    @HostListener('window:mousemove', ['$event'])
-    onMouseMove(event: MouseEvent) {
-        if (this.changingWidthColumn) {
-            const width = this.changeWidthStartWidth + (event.pageX - this.changeWidthStartX);
-            this.changingWidthColumn.width = width + 'px';
         }
     }
 
@@ -233,7 +229,19 @@ export class CustomTableComponent extends PrimengComponent implements AfterViewI
                 if (column.footer) column.footer = this.translateService.instant(column.footer);
                 this.hasFooter = true;
             }
-        })
+        });
+        
+
+        if(!CustomTableComponentDefaults.saveStateOnChange) {
+            this.resetState();
+        }
+    }
+
+    onMouseMove(event: MouseEvent) {
+        if (this.changingWidthColumn) {
+            const width = this.changeWidthStartWidth + (event.pageX - this.changeWidthStartX);
+            this.changingWidthColumn.width = width + 'px';
+        }
     }
 
     processSelectedColumns() {
@@ -421,5 +429,7 @@ export class CustomTableComponent extends PrimengComponent implements AfterViewI
         this.changeWidthStartX = event.pageX;
         this.changeWidthStartWidth = +(column.width?.replace('px', '') ?? 100);
         this.changingWidthColumn = column;
+
+        window.addEventListener('mousemove', onMouseMoveGlobal = (e) => this.onMouseMove(e));
     }
 }

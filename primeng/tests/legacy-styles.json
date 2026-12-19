@@ -1,0 +1,20 @@
+{
+  "compiler": "dart-sass\t1.97.3\t(Sass Compiler)\t[Dart]\ndart2js\t3.10.7\t(Dart Compiler)\t[Dart]",
+  "fixtures": [
+    {
+      "name": "empty",
+      "colors": "()",
+      "sha256": "ce09c3cdbc79c3f2584107115cea0ec1c438ebe863ae751ac38dd2e692aa875a"
+    },
+    {
+      "name": "ehsaa",
+      "colors": "(\"primary\": #517ad8, \"ehsaa\": #fb8a2d)",
+      "sha256": "99b96b0e11dbbf3ad06cba61668e3bff26c057a1576a6db086f176a6e9e96eb3"
+    },
+    {
+      "name": "custom",
+      "colors": "(\"primary\": #be185d, \"gray\": #667788, \"green\": #268047, \"brand\": #123456, \"secondary\": #64748b)",
+      "sha256": "a9843360cade25d17e8af099dd590ade975a6bf12d99d1da436fb61ae97562fd"
+    }
+  ]
+}
